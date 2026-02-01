@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheap Electric | Quality Electrical Hardware</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neu: {
+                            base: '#E2E8F0',  // Light Slate Background
+                            light: '#FFFFFF', // Highlight for shadows
+                            dark: '#B1BDCE',  // Soft deep shadow
+                            accent: '#FACC15',
+                        },
+                        electric: {
+                            yellow: '#EAB308', 
+                            red: '#EF4444',    
+                            blue: '#3B82F6',   
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #E2E8F0; /* Light, clean background */
+            color: #1E293B; /* Deep slate for high legibility */
+        }
+
+        /* --- Enhanced Neumorphic Styles (Light Theme) --- */
+        .neu-card {
+            background-color: #E2E8F0;
+            border-radius: 24px;
+            box-shadow: 12px 12px 24px #B1BDCE, 
+                       -12px -12px 24px #FFFFFF;
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .neu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 16px 16px 32px #B1BDCE, 
+                       -16px -16px 32px #FFFFFF;
+        }
+
+        .neu-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #E2E8F0;
+            color: #1E293B;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 6px 6px 12px #B1BDCE, 
+                       -6px -6px 12px #FFFFFF;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .neu-btn:active {
+            box-shadow: inset 4px 4px 8px #B1BDCE, 
+                       inset -4px -4px 8px #FFFFFF;
+            transform: translateY(1px);
+        }
+
+        .neu-btn-primary {
+            background: linear-gradient(145deg, #FACC15, #EAB308);
+            color: #1a1a1a;
+            border-radius: 50px;
+            box-shadow: 6px 6px 15px rgba(177, 189, 206, 0.8);
+            transition: all 0.2s ease;
+        }
+
+        .neu-inset {
+            border-radius: 24px;
+            background: #E2E8F0;
+            box-shadow: inset 10px 10px 20px #B1BDCE, 
+                       inset -10px -10px 20px #FFFFFF;
+            padding: 20px;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #EF4444, #B45309, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* WhatsApp Floating Style */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+
+        .whatsapp-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #25D366;
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://api.whatsapp.com/send?phone=917384187202&text=Hello!%20I'm%20interested%20in%20your%20electrical%20products%20at%20your%20Sainthia%20store." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       class="whatsapp-float group" 
+       title="Message us on WhatsApp">
+        <div class="whatsapp-pulse"></div>
+        <svg viewBox="0 0 24 24" class="w-10 h-10 fill-current" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-[#E2E8F0]/80 backdrop-blur-lg border-b border-white/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-electric-yellow shadow-[4px_4px_8px_#B1BDCE,-4px_-4px_8px_#FFFFFF]">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <span class="font-black text-xl tracking-tight text-slate-800">Cheap Electric</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-sm font-bold text-slate-600 hover:text-electric-yellow transition-colors uppercase tracking-widest">Home</a>
+                    <a href="#wires" class="text-sm font-bold text-slate-600 hover:text-electric-red transition-colors uppercase tracking-widest">Wires</a>
+                    <a href="#switches" class="text-sm font-bold text-slate-600 hover:text-electric-blue transition-colors uppercase tracking-widest">Switches</a>
+                    <a href="https://api.whatsapp.com/send?phone=917384187202" target="_blank" rel="noopener noreferrer" class="neu-btn px-6 py-2 text-xs uppercase">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="neu-btn w-10 h-10">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-[#E2E8F0] border-t border-white/50">
+            <div class="px-4 pt-4 pb-6 space-y-4">
+                <a href="#home" class="block text-slate-800 font-bold py-2">Home</a>
+                <a href="#wires" class="block text-slate-600 font-bold py-2">Wires</a>
+                <a href="#switches" class="block text-slate-600 font-bold py-2">Switches</a>
+                <a href="https://api.whatsapp.com/send?phone=917384187202" class="block text-electric-yellow font-black py-2">Order Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-36 pb-24 px-4 text-center">
+        <div class="max-w-5xl mx-auto">
+            <div class="inline-block px-5 py-2 rounded-full bg-[#E2E8F0] shadow-[inset_4px_4px_8px_#B1BDCE,inset_-4px_-4px_8px_#FFFFFF] mb-10 border border-white/40">
+                <span class="w-2 h-2 rounded-full bg-green-500 inline-block mr-2 animate-pulse"></span>
+                <span class="text-xs font-black text-slate-500 tracking-widest uppercase">RK Road, Sainthia</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-black text-slate-900 mb-8 leading-tight">
+                Quality Hardware.<br>
+                <span class="text-gradient">Shocking Savings.</span>
+            </h1>
+
+            <p class="text-slate-600 max-w-2xl mx-auto mb-12 text-lg md:text-xl font-medium leading-relaxed">
+                Premium electrical supplies at wholesale prices. We believe safety and quality shouldn't break the bank.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-8 justify-center">
+                <a href="#wires" class="neu-btn-primary px-10 py-5 font-black uppercase tracking-wider text-sm">
+                    Browse Wires
+                </a>
+                <a href="https://api.whatsapp.com/send?phone=917384187202" target="_blank" rel="noopener noreferrer" class="neu-btn px-10 py-5 font-black uppercase tracking-wider text-sm">
+                    Chat with Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wires Section -->
+    <section id="wires" class="py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-16">
+                <h2 class="text-4xl font-black text-slate-900 mb-4 uppercase tracking-tighter">Wires & Cables</h2>
+                <div class="h-2 w-20 bg-electric-red rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="neu-inset aspect-square md:aspect-video lg:aspect-square flex items-center justify-center">
+                    <img src="1000005548.jpg" 
+                         alt="Copper Wires" 
+                         onerror="this.src='https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=800&q=80'"
+                         class="w-4/5 h-4/5 object-contain drop-shadow-xl filter brightness-95">
+                </div>
+
+                <div class="space-y-8">
+                    <div class="neu-card p-10 border-white/60">
+                        <h3 class="text-3xl font-black text-slate-900 mb-6">Heavy Duty Copper</h3>
+                        <p class="text-slate-600 mb-8 leading-relaxed font-semibold">Our wires feature 99.9% electrolytic grade copper with dual-layer FR (Fire Retardant) insulation for maximum safety.</p>
+                        
+                        <div class="space-y-5 mb-10">
+                            <div class="flex items-center gap-4 text-slate-800 font-black">
+                                <span class="text-electric-red text-xl">✓</span> High Heat Resistance
+                            </div>
+                            <div class="flex items-center gap-4 text-slate-800 font-black">
+                                <span class="text-electric-red text-xl">✓</span> Anti-Rodent Coating
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-8 border-t border-slate-300">
+                            <div>
+                                <p class="text-xs text-slate-500 font-bold uppercase tracking-widest mb-1">Starting Price</p>
+                                <p class="text-3xl font-black text-slate-900">₹1,250</p>
+                            </div>
+                            <a href="https://api.whatsapp.com/send?phone=917384187202" class="neu-btn px-8 py-3 text-sm">ENQUIRE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Switches Section -->
+    <section id="switches" class="py-24">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="mb-16 text-right flex flex-col items-end">
+                <h2 class="text-4xl font-black text-slate-900 mb-4 uppercase tracking-tighter">Designer Switches</h2>
+                <div class="h-2 w-20 bg-electric-blue rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 space-y-8">
+                    <div class="neu-card p-8 flex gap-6">
+                        <div class="text-5xl font-black text-slate-300 shrink-0">01</div>
+                        <div>
+                            <h4 class="text-xl font-black text-slate-900 mb-2 uppercase">Modular Range</h4>
+                            <p class="text-slate-600 font-bold">Sleek, screwless designs that snap into place perfectly for a premium wall finish.</p>
+                        </div>
+                    </div>
+                    <div class="neu-card p-8 flex gap-6">
+                        <div class="text-5xl font-black text-slate-300 shrink-0">02</div>
+                        <div>
+                            <h4 class="text-xl font-black text-slate-900 mb-2 uppercase">Silver Touch</h4>
+                            <p class="text-slate-600 font-bold">Silver cadmium oxide contacts provide high arc resistance and incredibly long life.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 neu-inset aspect-square flex items-center justify-center">
+                    <img src="1000005547.jpg" 
+                         alt="Switch Panel" 
+                         onerror="this.src='https://images.unsplash.com/photo-1555529733-0e670560f7e1?auto=format&fit=crop&w=800&q=80'"
+                         class="w-4/5 h-4/5 object-contain drop-shadow-xl filter brightness-95">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="neu-card p-10 md:p-16 border-white/60">
+                <div class="w-24 h-24 mx-auto mb-10 rounded-full flex items-center justify-center bg-[#E2E8F0] shadow-[10px_10px_20px_#B1BDCE,-10px_-10px_20px_#FFFFFF]">
+                    <svg class="w-12 h-12 text-slate-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-4xl font-black text-slate-900 mb-4 uppercase tracking-tighter">Visit the Shop</h2>
+                <p class="text-electric-yellow font-black text-2xl mb-4 bg-slate-800 inline-block px-4 py-1 rounded-lg">RK Road, Sainthia</p>
+                <p class="text-slate-600 mb-12 font-black italic tracking-wide">"Open 7 days a week for all your electrical needs."</p>
+                
+                <div class="flex flex-col md:flex-row gap-8 justify-center items-center">
+                    <a href="https://api.whatsapp.com/send?phone=917384187202" target="_blank" rel="noopener noreferrer" class="neu-btn-primary px-12 py-5 font-black uppercase text-sm tracking-widest flex items-center gap-4">
+                        <svg viewBox="0 0 24 24" class="w-6 h-6 fill-current" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        WHATSAPP
+                    </a>
+                    <div class="text-slate-900 font-black text-lg">+91 73841 87202</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 text-center border-t border-slate-300 bg-[#D1D5DB]">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center text-slate-800 shadow-[4px_4px_8px_#B1BDCE,-4px_-4px_8px_#FFFFFF]">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <span class="font-black text-slate-900 text-xl uppercase tracking-tighter">Cheap Electric</span>
+            </div>
+            <p class="text-slate-700 font-bold mb-3">RK Road, Sainthia, West Bengal</p>
+            <p class="text-slate-500 text-xs font-bold tracking-[0.3em] uppercase">© 2024 Built for Quality</p>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        if(btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => menu.classList.add('hidden'));
+            });
+        }
+    </script>
+</body>
+</html>
